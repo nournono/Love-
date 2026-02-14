@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do you love me?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffe6f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      position: relative;
+      width: 90%;
+      max-width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: #ff4da6;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      position: absolute;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff4da6;
+    }
+  .mushroom-rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.mushroom-rain span {
+  position: absolute;
+  font-size: 25px;
+  animation: fall 5s linear infinite;
+  top: -50px;
+}
+
+.mushroom-rain span:nth-child(1){ left: 10%; animation-duration: 6s; }
+.mushroom-rain span:nth-child(2){ left: 20%; animation-duration: 4s; }
+.mushroom-rain span:nth-child(3){ left: 30%; animation-duration: 7s; }
+.mushroom-rain span:nth-child(4){ left: 40%; animation-duration: 5s; }
+.mushroom-rain span:nth-child(5){ left: 50%; animation-duration: 6s; }
+.mushroom-rain span:nth-child(6){ left: 60%; animation-duration: 4s; }
+.mushroom-rain span:nth-child(7){ left: 70%; animation-duration: 8s; }
+.mushroom-rain span:nth-child(8){ left: 80%; animation-duration: 5s; }
+.mushroom-rain span:nth-child(9){ left: 90%; animation-duration: 6s; }
+.mushroom-rain span:nth-child(10){ left: 95%; animation-duration: 7s; }
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+ .img-wrapper {
+  width: 100%;
+  text-align: center; /* تخلي الصورة في الوسط */
+}
+
+.love-img {
+  width: 120px;        /* الحجم */
+  height: 120px;       /* لازم نفس العرض باش تجي دائرية */
+  border-radius: 50%;  /* تخليها دائرة */
+  object-fit: cover;   /* ما تتمططش */
+  display: inline-block;
+  margin-bottom: 15px; /* مسافة مع السؤال */
+  border: 3px solid #fff; /* إطار أبيض optional */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* ظل خفيف */
+}
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="img-wrapper">
+    <img src="https://i.postimg.cc/wBrjm9nv/Love.jpg" class="love-img">
+  </div>
+
+  <h2>Do you love me? 💖</h2>
+
+
+  <div class="buttons">
+    <button class="yes" onclick="showLove()">Yes</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+
+  <div class="result" id="result">
+    I knew it 😌💗
+  </div>
+</div>
+<div class="mushroom-rain">
+  <span>🍄</span>
+  <span>🍒</span>
+  <span>🍒</span>
+  <span>🍒</span>
+  <span>🍒</span>
+  <span>🍒</span>
+  <span>✨</span>
+  <span>✨</span>
+  <span>✨</span>
+  <span>✨</span>
+  <span>🍄</span>
+  <span>🍄</span>
+  <span>🍄</span>
+  <span>🍄</span>
+  <span>🍄</span>
+  <span>🍄</span>
+  <span>🍄</span>
+  <span>🍄</span>
+  <span>✨</span>
+  <span>🍄</span>
+  <span>🍒</span>
+</div>
+<script>
+  function showLove() {
+    document.getElementById("result").style.display = "block";
+  }
+
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("click", function() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+</script>
+
+</body>
+</html>
